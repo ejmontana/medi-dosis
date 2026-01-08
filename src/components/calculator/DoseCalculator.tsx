@@ -1,4 +1,3 @@
-import React from 'react';
 import { useCalculator } from '../../hooks/useCalculator';
 import { PatientDataForm } from './PatientDataForm';
 import { MedicationForm } from './MedicationForm';

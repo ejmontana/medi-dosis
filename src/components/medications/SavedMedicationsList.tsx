@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useMedications } from '../../hooks/useMedications';
 import { MedicationCard } from './MedicationCard';
 import { Input, Card } from '../common';

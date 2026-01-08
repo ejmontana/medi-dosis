@@ -57,7 +57,7 @@ export function convertToAdministrationUnits(
   medication: Medication
 ): AdministrationAmount {
   const { presentation } = medication;
-  const { type, concentration, concentrationUnit, volume } = presentation;
+  const { type, concentration, concentrationUnit } = presentation;
 
   let amount = 0;
   let unit = '';

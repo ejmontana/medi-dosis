@@ -1,4 +1,3 @@
-import React from 'react';
 import { Button, Card } from '../common';
 import { LABELS } from '../../utils/constants';
 import type { DoseCalculation } from '../../types';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { LABELS } from '../../utils/constants';
 
 export function Header() {

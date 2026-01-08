@@ -4,18 +4,13 @@ import { CONFIG, LABELS } from './constants';
 // Patient data validation schema
 export const patientDataSchema = z.object({
   weight: z
-    .number({
-      required_error: LABELS.REQUIRED_FIELD,
-      invalid_type_error: LABELS.INVALID_NUMBER,
-    })
+    .number()
     .positive(LABELS.INVALID_WEIGHT)
     .min(CONFIG.WEIGHT_RANGE.min, `Peso mínimo: ${CONFIG.WEIGHT_RANGE.min}kg`)
     .max(CONFIG.WEIGHT_RANGE.max, `Peso máximo: ${CONFIG.WEIGHT_RANGE.max}kg`),
   weightUnit: z.enum(['kg', 'lb']),
   age: z
-    .number({
-      invalid_type_error: LABELS.INVALID_NUMBER,
-    })
+    .number()
     .nonnegative(LABELS.INVALID_AGE)
     .max(CONFIG.AGE_RANGE.max, `Edad máxima: ${CONFIG.AGE_RANGE.max} años`)
     .optional(),
@@ -26,10 +21,7 @@ export const patientDataSchema = z.object({
 export const medicationPresentationSchema = z.object({
   type: z.enum(['tablet', 'capsule', 'syrup', 'suspension', 'drops', 'injection', 'powder']),
   concentration: z
-    .number({
-      required_error: LABELS.REQUIRED_FIELD,
-      invalid_type_error: LABELS.INVALID_NUMBER,
-    })
+    .number()
     .positive(LABELS.INVALID_CONCENTRATION),
   concentrationUnit: z.string().min(1, LABELS.REQUIRED_FIELD),
   volume: z.number().positive().optional(),
@@ -39,15 +31,10 @@ export const medicationPresentationSchema = z.object({
 export const doseFormulaSchema = z.object({
   type: z.enum(['mg_per_kg', 'mg_per_kg_per_day', 'mg_per_m2', 'fixed_dose', 'custom']),
   value: z
-    .number({
-      required_error: LABELS.REQUIRED_FIELD,
-      invalid_type_error: LABELS.INVALID_NUMBER,
-    })
+    .number()
     .positive(LABELS.INVALID_DOSE),
   frequency: z
-    .number({
-      invalid_type_error: LABELS.INVALID_NUMBER,
-    })
+    .number()
     .int('La frecuencia debe ser un número entero')
     .positive(LABELS.INVALID_FREQUENCY)
     .max(24, 'La frecuencia no puede ser mayor a 24 veces al día')

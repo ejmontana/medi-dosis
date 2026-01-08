@@ -1,4 +1,3 @@
-import React from 'react';
 import { SavedMedicationsList } from '../components/medications';
 import { LABELS } from '../utils/constants';
 
