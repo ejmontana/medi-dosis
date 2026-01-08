@@ -79,3 +79,8 @@ export interface DoseCalculation {
 }
 
 export type CalculatorStep = 'patient' | 'medication' | 'result';
+
+// ============================================================================
+// HIGH-RISK MEDICATIONS - Re-export from specialized module
+// ============================================================================
+export * from './high-risk-medications';
